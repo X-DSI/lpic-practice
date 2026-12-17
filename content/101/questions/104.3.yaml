@@ -1224,8 +1224,8 @@ questions:
       `/srv/data` is mounted. Fill in the blank so it stops updating access times without being
       unmounted: `mount -o ____,noatime /srv/data`
     fill_in:
-      accepted: [remount]
-      match: normalized
+      accepted: ['((sudo\s+)?mount\s+-o\s*)?remount(,noatime(\s+/srv/data)?)?']
+      match: regex
       case_sensitive: true
     explanation: >
       `mount -o remount,noatime /srv/data` applies new options to the mounted filesystem in place. The
@@ -1237,6 +1237,7 @@ questions:
         - { stage: pass1, by: claude-writer, date: "2026-10-26", result: ok }
         - { stage: pass2, by: claude-reviewer, date: "2026-10-26", result: fixed, notes: "Stem changed to remount with noatime; the read-only version restated Guided Exercise 5. Text supplied by the reviewer; verified by the reviewer." }
         - { stage: pass2, by: claude-reviewer, date: "2026-10-26", result: ok, notes: "Rewrite re-checked cold by a second reviewer; matches key; tested." }
+        - { stage: pass2, by: claude-reviewer, date: "2026-12-17", result: fixed, notes: "Fill-in sweep after a maintainer flag: also accept 'mount -o remount' and the full command." }
     tags: [remount]
 
   - id: 101-104.3-0038
@@ -1377,8 +1378,8 @@ questions:
       Fill in the mount option that explicitly asks `mount` to attach an image file to a loop device:
       `mount -o ____ /root/rescue.img /mnt/rescue`
     fill_in:
-      accepted: [loop]
-      match: normalized
+      accepted: ['((sudo\s+)?mount\s+-o\s*)?loop(\s+/root/rescue\.img(\s+/mnt/rescue)?)?']
+      match: regex
       case_sensitive: true
     explanation: >
       The loop option makes mount attach the file to a free /dev/loopN device and mount that. Current
@@ -1390,6 +1391,7 @@ questions:
       history:
         - { stage: pass1, by: claude-writer, date: "2026-10-26", result: ok }
         - { stage: pass2, by: claude-reviewer, date: "2026-10-26", result: ok, notes: "Answered cold, matches key; checked." }
+        - { stage: pass2, by: claude-reviewer, date: "2026-12-17", result: fixed, notes: "Fill-in sweep after a maintainer flag: also accept 'mount -o loop' and the full command." }
     tags: [loop]
 
   - id: 101-104.3-0043

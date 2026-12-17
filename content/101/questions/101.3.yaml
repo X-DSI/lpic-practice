@@ -572,7 +572,7 @@ questions:
       starting what that target needs and stopping every unit it does not need:
       `systemctl ______ graphical.target`
     fill_in:
-      accepted: ['isolate', 'isolate\s+graphical(\.target)?', '(sudo\s+)?((/usr)?/s?bin/)?systemctl\s+isolate\s+graphical(\.target)?']
+      accepted: ['((sudo\s+)?((/usr)?/s?bin/)?systemctl\s+)?isolate(\s+graphical(\.target)?)?']
       match: regex
       case_sensitive: true
     explanation: >
@@ -585,6 +585,7 @@ questions:
       history:
         - { stage: pass1, by: claude-writer, date: "2026-10-25", result: ok }
         - { stage: pass2, by: claude-reviewer, date: "2026-10-25", result: fixed, notes: "Also accept 'isolate graphical[.target]' without the systemctl prefix." }
+        - { stage: pass2, by: claude-reviewer, date: "2026-12-17", result: fixed, notes: "Fill-in sweep after a maintainer flag on 0045: also accept 'systemctl isolate' without the target." }
     tags: [isolate, targets]
 
   - id: 101-101.3-0020
@@ -1400,7 +1401,7 @@ questions:
       Fill in the `systemctl` subcommand that makes `graphical.target` the target the system boots
       into: `systemctl ______ graphical.target`
     fill_in:
-      accepted: ['set-default', 'set-default\s+graphical(\.target)?', '(sudo\s+)?((/usr)?/s?bin/)?systemctl\s+set-default\s+graphical(\.target)?']
+      accepted: ['((sudo\s+)?((/usr)?/s?bin/)?systemctl\s+)?set-default(\s+graphical(\.target)?)?']
       match: regex
       case_sensitive: true
     explanation: >
@@ -1412,4 +1413,5 @@ questions:
       history:
         - { stage: pass1, by: claude-writer, date: "2026-10-25", result: ok }
         - { stage: pass2, by: claude-reviewer, date: "2026-10-25", result: fixed, notes: "Also accept 'set-default graphical[.target]' without the systemctl prefix." }
+        - { stage: human, by: X-DSI, date: "2026-12-17", result: fixed, notes: "Flagged in practice: 'systemctl set-default' was graded wrong. Pattern now accepts the systemctl prefix without the target." }
     tags: [set-default]

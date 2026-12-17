@@ -407,9 +407,7 @@ questions:
       Complete the command so that the ext4 filesystem on `/dev/sdb1` is checked after every 30
       mounts: `tune2fs ___ 30 /dev/sdb1`. Type the missing option.
     fill_in:
-      accepted:
-        - '-c'
-        - '((sudo\s+)?((/usr)?/s?bin/)?tune2fs\s+)?-c\s*30(\s+/dev/sdb1)?'
+      accepted: ['((sudo\s+)?((/usr)?/s?bin/)?tune2fs\s+)?-c(\s*30(\s+/dev/sdb1)?)?']
       match: regex
       case_sensitive: true
     explanation: >
@@ -422,6 +420,7 @@ questions:
       history:
         - { stage: pass1, by: claude-writer, date: "2026-10-26", result: ok }
         - { stage: pass2, by: claude-reviewer, date: "2026-10-26", result: ok, notes: "Answered cold, matches key; checked." }
+        - { stage: pass2, by: claude-reviewer, date: "2026-12-17", result: fixed, notes: "Fill-in sweep after a maintainer flag: also accept 'tune2fs -c' without the count and device." }
     tags: [tune2fs, mount-count]
 
   - id: 101-104.2-0014
